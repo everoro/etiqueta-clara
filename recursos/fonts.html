@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonts | Etiqueta Clara</title>
+    <meta name="description" content="Fonts nutricionals, metodologia de càlcul i autoria dels recursos d’Etiqueta Clara.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="salt-contingut" href="#contingut">Ves al contingut</a>
+    <header class="capcalera">
+        <div class="contenidor navegacio">
+            <a class="marca" href="../index.html">Etiqueta Clara<span>.</span></a>
+            <nav aria-label="Navegació principal">
+                <a href="../index.html">Inici</a>
+                <a href="nutricio.html">Aprèn</a>
+                <a href="../index.html#experiencia">Explora</a>
+                <a href="fonts.html" aria-current="page">Fonts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contingut" class="contenidor">
+        <section class="presentacio" aria-labelledby="titol">
+            <div>
+                <p class="sobre-titol">Fonts · Metodologia i autoria</p>
+                <h1 id="titol">Darrere de cada equivalència.</h1>
+                <p class="entradeta">Les xifres de l’experiència virtual parteixen d’una etiqueta real i de taules de composició dels aliments. Aquí pots consultar-ne l’origen, els càlculs i els recursos utilitzats per construir el prototip.</p>
+                <a class="boto" href="#calculs">Consulta els càlculs <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="producte producte-etiqueta">
+                <a href="assets/images/etiqueta-original.jpg">
+                    <img src="assets/images/etiqueta-original.jpg" width="1536" height="2048" alt="Fotografia de la cara posterior de l’envàs original de Special K Classic">
+                </a>
+                <figcaption>Fotografia pròpia de l’envàs comercial · <a href="assets/images/etiqueta-original.jpg">Veure a mida completa</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-dades">
+            <p class="sobre-titol">01 · Origen de la informació</p>
+            <h2 id="titol-dades">Fonts nutricionals</h2>
+            <div class="graella-targetes">
+                <article class="targeta">
+                    <h3>Etiqueta del producte original</h3>
+                    <p>Kellogg’s Special K Classic, envàs de 335 g. Declaració nutricional fotografiada per al projecte. S’han conservat les xifres i els arrodoniments del fabricant per 100 g i per ració de 30 g.</p>
+                    <a href="assets/images/etiqueta-original.jpg">Consulta la fotografia original</a> · <a href="assets/images/frontal_original.jpg">Frontal de l’envàs</a> · <a href="nutricio.html#titol-taula">Consulta la transcripció</a>
+                </article>
+                <article class="targeta">
+                    <h3>Fundación Española de la Nutrición (FEN)</h3>
+                    <p>Fitxes de composició nutricional del Mercado de los Alimentos. Les taules de les fitxes indiquen Moreiras i col. (2013) com a font de les dades.</p>
+                    <p>Les fitxes concretes i els valors emprats apareixen a la taula de càlculs següent. Per als panets s’utilitza la informació nutricional de Panamar Bakery Group, publicada a AECOC TRADE, i per al formatge emmental, el Libro Blanco de los Lácteos de la FEN i InLac.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Informació nutricional i etiquetatge</h3>
+                    <p>Agencia Española de Seguridad Alimentaria y Nutrición (AESAN). <a href="https://aesan.gob.es/seguridad-alimentaria/informacion-alimentaria/informacion-nutricional">Información nutricional</a>.</p>
+                    <p>Unió Europea (2011). <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=es">Reglament (UE) núm. 1169/2011</a>, articles 30, 32 i 33 i annex I.</p>
+                    <p>Fonts per interpretar la declaració nutricional, les unitats i les definicions.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Context divulgatiu</h3>
+                    <p>Organització Mundial de la Salut (OMS). <a href="https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet">Alimentación saludable</a>.</p>
+                    <p>Referència general per contextualitzar la informació sobre alimentació, sense establir recomanacions individuals.</p>
+                </article>
+            </div>
+            <p class="nota">Fonts web consultades el 30 de novembre de 2026. La composició dels aliments pot variar segons el producte i la mida de les porcions.</p>
+        </section>
+
+        <section id="calculs" class="seccio" aria-labelledby="titol-calculs">
+            <p class="sobre-titol">02 · Metodologia</p>
+            <h2 id="titol-calculs">Com obtenim les equivalències?</h2>
+            <p>Dividim el valor declarat a l’etiqueta pel contingut del mateix nutrient en una unitat de referència. Quan el resultat s’expressa en grams d’aliment, utilitzem el contingut del nutrient per gram d’aquest aliment. No sumem els resultats: cada equivalència és independent.</p>
+            <div class="marc-taula" role="region" aria-label="Càlculs i fonts de les equivalències" tabindex="0">
+                <table class="taula-nutricional">
+                    <caption>Equivalències que es mostren a l’escena</caption>
+                    <thead><tr><th scope="col">Element i referència</th><th scope="col">Per 100 g</th><th scope="col">Per 30 g</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Energia · <a href="https://www.fen.org.es/MercadoAlimentosFEN/pdfs/aguacate.pdf">Alvocat</a><br>200 kcal per unitat de 200 g de pes total (FEN, p. 246)</th><td>392 ÷ 200<br>≈ 1,96 alvocats<br>Representació: 2 alvocats</td><td>118 ÷ 200<br>≈ 0,59 alvocats<br>Representació: mig alvocat</td></tr>
+                        <tr><th scope="row">Greixos · <a href="https://www.fen.org.es/storage/app/media/flipbook/mercado-alimentos-fen/005-Aceites-Grasas.pdf#page=10">Oli d’oliva</a><br>99,9 g de greixos per 100 g (FEN, p. 134); aproximat a 1 g/g al prototip</th><td>1,3 ÷ 1<br>≈ 1,3 g d’oli</td><td>0,4 ÷ 1<br>≈ 0,4 g d’oli</td></tr>
+                        <tr><th scope="row">Greixos saturats · <a href="https://www.fen.org.es/MercadoAlimentosFEN/pdfs/lecheentera.pdf">Llet sencera</a><br>1,95 g de saturats per 100 g (FEN, p. 86)</th><td>0,3 ÷ 0,0195<br>≈ 15,38 g de llet</td><td>0,1 ÷ 0,0195<br>≈ 5,13 g de llet</td></tr>
+                        <tr><th scope="row">Hidrats de carboni · <a href="https://www.aecoctrade.es/es/producto/DXHhTkl9KP7R7lYzh5uT6L">Panecillo Rústico Express (Panamar Bakery Group)</a><br>54 g d’hidrats per 100 g; 27 g per unitat de 50 g</th><td>84 ÷ 27<br>≈ 3,11 panets<br>Representació: 3 panets</td><td>25 ÷ 27<br>≈ 0,93 panets<br>Representació: 1 panet</td></tr>
+                        <tr><th scope="row">Sucres · Terròs<br>4 g per unitat didàctica</th><td>15 ÷ 4<br>3,75 terrossos</td><td>4,5 ÷ 4<br>1,125 terrossos</td></tr>
+                        <tr><th scope="row">Fibra · <a href="https://www.fen.org.es/MercadoAlimentosFEN/pdfs/pera.pdf">Pera</a><br>3,8 g de fibra per unitat de 190 g, pes total (FEN, p. 292)</th><td>6 ÷ 3,8<br>≈ 1,58 peres<br>Representació: 1,5 peres</td><td>1,8 ÷ 3,8<br>≈ 0,47 peres<br>Representació: mitja pera</td></tr>
+                        <tr><th scope="row">Proteïnes · <a href="https://www.fen.org.es/storage/app/media/2025/Libro%20Blanco%20de%20los%20L%C3%A1cteos%202%C2%AA%20edici%C3%B3n%20revisada.pdf#page=48">Formatge emmental</a><br>28,7 g de proteïnes per 100 g (Libro Blanco de los Lácteos, 2a ed., p. 47); 2,296 g per porció didàctica de 8 g</th><td>8 ÷ 2,296<br>≈ 3,48 porcions<br>Representació: 3,5 porcions</td><td>2,4 ÷ 2,296<br>≈ 1,05 porcions<br>Representació: 1 porció</td></tr>
+                        <tr><th scope="row">Sal · Culleradeta<br>5 g per unitat didàctica</th><td>0,84 ÷ 5 × 100<br>16,8 %</td><td>0,25 ÷ 5 × 100<br>5 %</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota">Els 4 g del terròs, els 8 g de la porció de formatge i els 5 g de la culleradeta de sal són convencions del prototip, no pesos universals ni recomanacions de consum. Els valors de la FEN corresponents a les unitats de fruita ja consideren la porció comestible.</p>
+            <div class="graella-targetes">
+                <article class="targeta">
+                    <h3>Aliments sòlids</h3>
+                    <p>Les unitats completes mantenen una escala fixa. Els alvocats i les peres es representen mitjançant models sencers i tallats per la meitat. Els panets s’arrodoneixen a unitats senceres i el formatge a mitges porcions. Els resultats numèrics es mantenen independentment de l’arrodoniment visual.</p>
+                    <p>Els terrossos es redueixen només en un eix. Les fraccions de formatge mantenen el gruix i redueixen proporcionalment la superfície del model. En la porció de sal, l’escala lineal es multiplica per l’arrel cúbica de la fracció representada en els tres eixos. Aquestes transformacions permeten representar proporcionalment el volum de manera simbòlica.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Oli i llet</h3>
+                    <p>Els recipients de secció constant mostren una altura proporcional a la massa equivalent. Tant l’oli com la llet utilitzen una escala didàctica comuna de 0 a 20 g, amb graduacions principals cada 5 g i secundàries cada gram. Això permet comparar visualment les quantitats dels dos líquids. Els envasos que els acompanyen només identifiquen l’aliment.</p>
+                    <p>Les dimensions de l’escena no corresponen a mesures físiques reals: es tracta d’una visualització proporcional simbòlica.</p>
+                </article>
+            </div>
+            <p class="nota">Una equivalència representa exclusivament el nutrient o l’energia seleccionats. No implica que els cereals continguin els aliments representats ni que es puguin substituir entre si des d’un punt de vista nutricional.</p>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-recursos">
+            <p class="sobre-titol">03 · Autoria i recursos</p>
+            <h2 id="titol-recursos">Materials visuals i tecnologia</h2>
+            <div class="graella-targetes">
+                <article class="targeta">
+                    <h3>Models tridimensionals</h3>
+                    <p>Kenney (2024). <a href="https://kenney.nl/assets/food-kit">Food Kit 2.0</a>. Models OBJ, materials MTL i textura del paquet: alvocat sencer i mig alvocat, panet rodó, pera sencera i mitja pera, formatge, ampolla d’oli, cartró de llet, saler i cullera.</p>
+                    <p>Fitxers originals utilitzats:</p>
+                    <ul>
+                        <li>avocado.obj</li>
+                        <li>advocado-half.obj</li>
+                        <li>loaf-round.obj</li>
+                        <li>pear.obj</li>
+                        <li>pear-half.obj</li>
+                        <li>cheese-cut.obj</li>
+                        <li>bottle-oil.obj</li>
+                        <li>carton.obj</li>
+                        <li>shaker-salt.obj</li>
+                        <li>utensil-spoon.obj</li>
+                    </ul>
+                    <p>
+                        S'inclouen els fitxers MTL corresponents
+                        i la textura original Textures/colormap.png.
+                    </p>
+                    <p>Llicència <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Permet l’ús i la modificació dels recursos; es reconeix l’autoria encara que no sigui obligatori.</p>
+                    <a href="licenses/Kenney-Food-Kit.txt">Consulta el document de llicència original</a>
+                </article>
+                <article class="targeta">
+                    <h3>Envàs fictici Granària</h3>
+                    <p>Disseny desenvolupat per al projecte amb l’assistència de Figma Make. Les textures frontal i posterior s’apliquen a una geometria construïda amb A-Frame.</p>
+                    <p><a href="assets/images/caixa-frontal.png">Textura frontal</a> · <a href="assets/images/caixa-posterior.png">Textura posterior</a></p>
+                    <p>Granària és una maqueta educativa, no un producte comercial ni una col·laboració amb Kellogg’s.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Fotografia de l’etiqueta</h3>
+                    <p>Fotografia pròpia de l’envàs real de Special K Classic, incorporada com a font documental del treball acadèmic. Les marques i el disseny de l’envàs original corresponen als seus titulars. No s’atribueix una llicència lliure a l’envàs comercial.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Desenvolupament web i realitat virtual</h3>
+                    <p>HTML, CSS i JavaScript. <a href="https://aframe.io/releases/0.6.1/aframe.min.js">A-Frame 0.6.1</a>, distribuït sota la <a href="https://github.com/aframevr/aframe/blob/v0.6.1/LICENSE">llicència MIT de la versió 0.6.1</a>.</p>
+                    <p><a href="licenses/AFrame-MIT.txt">Consulta el document de llicència MIT</a></p>
+                    <p>Materials i tutorials de l’assignatura Realitat Virtual, Grau de Multimèdia (UOC), com a referència tècnica de l’estructura i les interaccions de l’escena.</p>
+                    <p>L’escena virtual s’ha desenvolupat amb A-Frame mitjançant geometries primitives, models tridimensionals, materials, textures i transformacions de posició, rotació i escala. El JavaScript permet actualitzar les equivalències segons el nutrient i la ració seleccionats.</p>
+                    <p>Els textos dels panells interactius es generen mitjançant canvas per conservar els accents i els caràcters especials del català. També s’ha implementat un control tàctil que permet orientar la càmera en els dos eixos i seleccionar directament els elements de l’escena des d’un dispositiu mòbil.</p>
+                </article>
+            </div>
+            <p class="nota">Els terrossos, les plataformes, els recipients graduats i la porció de sal s’han construït amb geometries primitives d’A-Frame. El projecte té una finalitat acadèmica i divulgativa.</p>
+            <a class="boto" href="../index.html#experiencia">Torna a l’experiència <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <div class="contenidor peu-interior">
+            <p><strong>Etiqueta Clara</strong> · Projecte divulgatiu</p>
+            <p>Realitat Virtual · Grau de Multimèdia · UOC</p>
+        </div>
+    </footer>
+</body>
+</html>

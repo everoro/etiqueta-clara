@@ -1,0 +1,112 @@
+/* Identitat visual compartida de la web */
+:root {
+    --verd: #315C45;
+    --crema: #F7F5ED;
+    --ocre: #E9B86C;
+    --text: #26332B;
+    --blanc: #FFFFFF;
+    --vora: #C5D1BF;
+    --radi: 16px;
+}
+
+/* Base i tipografia */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+h1, h2, h3 { color: var(--verd); line-height: 1.15; margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2.7rem, 5.6vw, 4.8rem); letter-spacing: -0.045em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -0.025em; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--verd); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--verd); outline-offset: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 0; }
+.contenidor { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.salt-contingut { position: absolute; top: -100px; left: 1rem; z-index: 10; padding: 0.7rem 1rem; background: var(--blanc); }
+.salt-contingut:focus { top: 0.5rem; }
+
+/* Capçalera i navegació */
+.capcalera { border-bottom: 1px solid var(--vora); }
+.navegacio { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 76px; }
+.marca { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.035em; text-decoration: none; white-space: nowrap; }
+.marca span { color: #966522; }
+nav { display: flex; gap: clamp(0.65rem, 2.5vw, 2rem); flex-wrap: wrap; }
+nav a { font-weight: 600; text-decoration: none; padding-block: 0.35rem; }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Presentació i botons */
+.presentacio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.55fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.sobre-titol { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--verd); margin-bottom: 0.65rem; }
+.entradeta { max-width: 40rem; font-size: clamp(1.05rem, 1.7vw, 1.25rem); margin-bottom: 1.5rem; }
+.producte { background: #E2ECDD; border-radius: var(--radi); padding: 1.5rem; display: grid; justify-items: center; gap: 0.8rem; }
+.producte img { width: min(100%, 190px); border: 1px solid var(--vora); box-shadow: 0 6px 16px rgba(38, 51, 43, 0.13); }
+.producte figcaption { text-align: center; font-size: 0.8rem; color: var(--verd); }
+.boto { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; background: var(--verd); color: var(--blanc); border: 1px solid var(--verd); border-radius: 8px; padding: 0.75rem 1.1rem; font-weight: 600; text-decoration: none; }
+.boto:hover { background: #244635; }
+.boto-secundari { background: transparent; color: var(--verd); }
+.boto-secundari:hover { background: #E2ECDD; }
+
+/* Experiència interactiva */
+.seccio { padding-block: 2.5rem; border-top: 1px solid var(--vora); }
+.cap-seccio { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-bottom: 0.6rem; }
+.cap-seccio h2 { margin-bottom: 0; }
+.marc-experiencia { border: 1px solid var(--vora); border-radius: var(--radi); overflow: hidden; background: var(--crema); }
+.marc-experiencia iframe { display: block; width: 100%; height: clamp(480px, 58vw, 660px); border: 0; }
+.instruccions { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: 1.15rem; background: #E2ECDD; border-radius: 10px; margin-top: 1rem; font-size: 0.92rem; }
+.instruccions p { margin: 0; }
+.nota { font-size: 0.9rem; margin-top: 1rem; padding-left: 0.9rem; border-left: 4px solid var(--ocre); }
+
+/* Components compartits per a les pàgines divulgatives */
+.graella-targetes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.targeta { background: var(--blanc); border: 1px solid var(--vora); border-radius: var(--radi); padding: clamp(1.25rem, 3vw, 2rem); }
+.targeta a { font-weight: 600; }
+.peu { background: var(--verd); color: var(--blanc); margin-top: 1.5rem; padding-block: 1.7rem; }
+.peu-interior { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.88rem; }
+.peu p { margin: 0; }
+
+/* Adaptació a pantalles petites */
+@media (max-width: 700px) {
+    .contenidor { width: calc(100% - 2rem); }
+    .navegacio { align-items: flex-start; flex-direction: column; gap: 0.25rem; padding-block: 0.9rem; }
+    .presentacio, .graella-targetes, .instruccions { grid-template-columns: 1fr; }
+    .presentacio { gap: 1.5rem; }
+    .producte img { width: min(100%, 150px); }
+    .seccio { padding-block: 1.75rem; }
+    .marc-experiencia iframe { height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+/* Pàgina Aprèn: etiqueta, quantitats i equivalències */
+.producte-etiqueta img { width: min(100%, 300px); }
+.quantitat-referencia h3 { font-size: 2rem; }
+.quantitat-referencia p:last-child, .exemple-calcul p:last-child { margin-bottom: 0; }
+.barra-quantitat { height: 12px; background: #E2ECDD; border-radius: 6px; overflow: hidden; margin: 0.8rem 0 1rem; }
+.barra-quantitat span { display: block; height: 100%; background: var(--verd); }
+.barra-completa { width: 100%; }
+.barra-racio { width: 30%; }
+.marc-taula { overflow-x: auto; border: 1px solid var(--vora); border-radius: var(--radi); background: var(--blanc); margin-top: 1.25rem; }
+.marc-taula:focus-visible { outline: 3px solid var(--verd); outline-offset: 4px; }
+.taula-nutricional { border-collapse: collapse; width: 100%; min-width: 470px; font-size: 0.95rem; }
+.taula-nutricional caption { text-align: left; padding: 1rem; color: var(--verd); font-weight: 600; }
+.taula-nutricional th, .taula-nutricional td { padding: 0.8rem 1rem; text-align: left; border-top: 1px solid var(--vora); }
+.taula-nutricional thead th { background: var(--verd); color: var(--blanc); }
+.taula-nutricional td, .taula-nutricional thead th:not(:first-child) { text-align: right; }
+.taula-nutricional .subnutrient th { padding-left: 1.65rem; font-weight: 400; }
+.taula-nutricional .subnutrient { background: #F7F9F4; }
+.graella-nutrients .targeta { display: flex; flex-direction: column; }
+.referencia-aliment { margin: auto 0 0; padding-top: 0.8rem; border-top: 1px solid var(--vora); color: var(--verd); font-size: 0.92rem; }
+.resultat-calcul { color: var(--verd); font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+@media (max-width: 700px) {
+    .producte-etiqueta img { width: min(100%, 240px); }
+    .taula-nutricional th, .taula-nutricional td { padding: 0.65rem 0.75rem; }
+}

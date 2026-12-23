@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiqueta Clara | Entén el que menges</title>
+    <meta name="description" content="Experiència divulgativa per comprendre visualment les etiquetes nutricionals.">
+    <link rel="stylesheet" href="recursos/css/style.css">
+</head>
+<body>
+    <a class="salt-contingut" href="#contingut">Ves al contingut</a>
+    <header class="capcalera">
+        <div class="contenidor navegacio">
+            <a class="marca" href="index.html">Etiqueta Clara<span>.</span></a>
+            <nav aria-label="Navegació principal">
+                <a href="index.html" aria-current="page">Inici</a>
+                <a href="recursos/nutricio.html">Aprèn</a>
+                <a href="#experiencia">Explora</a>
+                <a href="recursos/fonts.html">Fonts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contingut" class="contenidor">
+        <section class="presentacio" aria-labelledby="titol">
+            <div>
+                <p class="sobre-titol">Alimentació · Aprenentatge interactiu</p>
+                <h1 id="titol">Entén el que menges.</h1>
+                <p class="entradeta">Què representen 15 grams de sucre o 8 grams de proteïnes? Descobreix les quantitats que hi ha darrere d'una etiqueta nutricional a través d'equivalències visuals en tres dimensions.</p>
+                <a class="boto" href="#experiencia">Comença a explorar <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="producte">
+                <img src="recursos/assets/images/caixa-frontal.png" alt="Disseny frontal de l'envàs fictici Granària, Cereals Classic" width="512" height="768">
+                <figcaption>Granària · Producte fictici de la maqueta</figcaption>
+            </figure>
+        </section>
+
+        <section id="experiencia" class="seccio" aria-labelledby="titol-experiencia">
+            <div class="cap-seccio">
+                <div>
+                    <p class="sobre-titol">Experiència en 3D</p>
+                    <h2 id="titol-experiencia">Explora l'etiqueta nutricional</h2>
+                </div>
+                <a class="boto boto-secundari" href="recursos/escena.html">Obre l'escena independent <span aria-hidden="true">↗</span></a>
+            </div>
+            <p>Tria un element de l'etiqueta i compara les quantitats per 100 g i per ració de 30 g. Gira l'envàs per consultar-ne la informació nutricional.</p>
+            <p class="nota" id="avis-local" hidden>
+                <strong>Com obrir l’escena 3D</strong><br>
+                Si l’escena queda en blanc, obre la carpeta del projecte a Visual Studio Code
+                i executa index.html amb Live Server. Cal connexió a Internet per carregar A-Frame.
+            </p>
+            <script>
+                if (window.location.protocol === 'file:') {
+                    document.getElementById('avis-local').hidden = false;
+                }
+            </script>
+            <div class="marc-experiencia">
+                <iframe src="recursos/escena.html" title="Entorn tridimensional interactiu d'Etiqueta Clara" allowfullscreen></iframe>
+            </div>
+            <aside class="instruccions" aria-label="Controls de l'experiència">
+                <p><strong>Ordinador:</strong> arrossega el ratolí per orientar la càmera. Situa el cursor central sobre un control i fes clic. Utilitza les tecles W, A, S i D per desplaçar-te.</p>
+                <p><strong>Mòbil:</strong> arrossega el dit per orientar la càmera en qualsevol direcció. Toca directament un nutrient o un botó per seleccionar-lo. Per veure millor el conjunt, prova l'escena independent en horitzontal.</p>
+            </aside>
+            <p class="nota">Les equivalències són aproximades i fan referència a un nutrient concret. No representen necessàriament ingredients del producte ni recomanacions dietètiques. Les dades procedeixen de l'etiqueta de Kellogg’s Special K Classic.</p>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-apren">
+            <p class="sobre-titol">Més enllà de les xifres</p>
+            <h2 id="titol-apren">Aprèn a interpretar l'etiqueta</h2>
+            <div class="graella-targetes">
+                <article class="targeta">
+                    <h3>Què ens diu una etiqueta?</h3>
+                    <p>Identifica els elements principals de la declaració nutricional i la relació entre sucres i hidrats de carboni, o entre greixos saturats i greixos totals.</p>
+                    <a href="recursos/nutricio.html">Consulta la informació nutricional <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="targeta">
+                    <h3>D'on surten les dades?</h3>
+                    <p>Consulta la procedència de les dades nutricionals, les equivalències i els recursos utilitzats en el prototip.</p>
+                    <a href="recursos/fonts.html">Consulta les fonts <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-projecte">
+            <p class="sobre-titol">Sobre el projecte</p>
+            <h2 id="titol-projecte">De l'etiqueta a l'experiència virtual</h2>
+            <p>Etiqueta Clara s'adreça especialment a les persones que tenen dificultats per interpretar les quantitats que apareixen a les etiquetes nutricionals. A diferència de les aplicacions que valoren els aliments mitjançant una puntuació global, aquesta proposta permet explorar cada nutrient i relacionar-ne la quantitat amb referències quotidianes.</p>
+            <p>La proposta inicial planteja una aplicació de realitat augmentada que permetria enfocar un envàs físic amb la càmera del mòbil i superposar-hi les equivalències tridimensionals. En aquesta primera maqueta, l'experiència es desenvolupa en un entorn virtual interactiu creat amb A-Frame, on es pot explorar un envàs de cereals i consultar la seva informació nutricional.</p>
+
+            <div class="graella-targetes">
+                <article class="targeta">
+                    <h3>De la taula a l’escena</h3>
+                    <p>Què vol dir que una ració conté 4,5 g de sucres? Per facilitar la comparació, he situat l’etiqueta al centre, amb l’envàs a l’esquerra i l’equivalència a la dreta. En passar de 100 g a una ració de 30 g, els 3,75 terrossos es redueixen a un terròs i un vuitè.</p>
+                    <p>L’usuari té agència dins l’escena perquè decideix què vol comparar. La fila ressaltada, la xifra i els objectes canvien alhora, de manera que pot relacionar cada acció amb el seu efecte.</p>
+                </article>
+                <article class="targeta">
+                    <h3>Com funciona la maqueta</h3>
+                    <p>He integrat l’escena d’A-Frame a la web amb un <code>iframe</code>. La càmera defineix el punt de vista i, a l’ordinador, un raig que surt del centre de la vista permet detectar quin control assenyala el cursor. Al mòbil, el raig es projecta des del punt que es toca.</p>
+                    <p>El JavaScript actualitza els textos i els models 3D segons la selecció. Per representar una fracció de terròs, en redueixo l’amplada. En canvi, per a l’oli i la llet, mantinc la base del recipient i en faig variar el nivell.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <div class="contenidor peu-interior">
+            <p><strong>Etiqueta Clara</strong> · Projecte divulgatiu</p>
+            <p>Realitat Virtual · Grau de Multimèdia · UOC</p>
+        </div>
+    </footer>
+</body>
+</html>

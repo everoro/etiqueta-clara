@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiqueta Clara - Experiència interactiva</title>
+    <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene id="escena">
+        <a-assets>
+            <img id="caixaFrontal" src="assets/images/caixa-frontal.png">
+            <img id="caixaPosterior" src="assets/images/caixa-posterior.png">
+            <a-asset-item id="formatge" src="assets/models/cheese-cut.obj"></a-asset-item>
+            <a-asset-item id="formatge-mtl" src="assets/models/cheese-cut.mtl"></a-asset-item>
+            <a-asset-item id="oli" src="assets/models/bottle-oil.obj"></a-asset-item>
+            <a-asset-item id="oli-mtl" src="assets/models/bottle-oil.mtl"></a-asset-item>
+            <a-asset-item id="alvocat" src="assets/models/avocado.obj"></a-asset-item>
+            <a-asset-item id="alvocat-mtl" src="assets/models/avocado.mtl"></a-asset-item>
+            <a-asset-item id="alvocat-half" src="assets/models/advocado-half.obj"></a-asset-item>
+            <a-asset-item id="alvocat-half-mtl" src="assets/models/advocado-half.mtl"></a-asset-item>
+            <a-asset-item id="pa" src="assets/models/loaf-round.obj"></a-asset-item>
+            <a-asset-item id="pa-mtl" src="assets/models/loaf-round.mtl"></a-asset-item>
+            <a-asset-item id="pera" src="assets/models/pear.obj"></a-asset-item>
+            <a-asset-item id="pera-mtl" src="assets/models/pear.mtl"></a-asset-item>
+            <a-asset-item id="pera-half" src="assets/models/pear-half.obj"></a-asset-item>
+            <a-asset-item id="pera-half-mtl" src="assets/models/pear-half.mtl"></a-asset-item>
+            <a-asset-item id="llet" src="assets/models/carton.obj"></a-asset-item>
+            <a-asset-item id="llet-mtl" src="assets/models/carton.mtl"></a-asset-item>
+            <a-asset-item id="shaker-salt" src="assets/models/shaker-salt.obj"></a-asset-item>
+            <a-asset-item id="shaker-salt-mtl" src="assets/models/shaker-salt.mtl"></a-asset-item>
+            <a-asset-item id="spoon" src="assets/models/utensil-spoon.obj"></a-asset-item>
+            <a-asset-item id="spoon-mtl" src="assets/models/utensil-spoon.mtl"></a-asset-item>
+            <canvas id="text-titol" width="2048" height="256"></canvas>
+            <canvas id="text-girar" width="1024" height="256"></canvas>
+            <canvas id="text-cap" width="1024" height="128"></canvas>
+            <canvas id="text-100" width="512" height="128"></canvas>
+            <canvas id="text-30" width="512" height="128"></canvas>
+            <canvas id="text-detall" width="1024" height="512"></canvas>
+            <canvas id="text-peu" width="1024" height="512"></canvas>
+            <canvas id="text-escala" width="256" height="512"></canvas>
+            <canvas id="text-0" width="1024" height="128"></canvas>
+            <canvas id="text-1" width="1024" height="128"></canvas>
+            <canvas id="text-2" width="1024" height="128"></canvas>
+            <canvas id="text-3" width="1024" height="128"></canvas>
+            <canvas id="text-4" width="1024" height="128"></canvas>
+            <canvas id="text-5" width="1024" height="128"></canvas>
+            <canvas id="text-6" width="1024" height="128"></canvas>
+            <canvas id="text-7" width="1024" height="128"></canvas>
+        </a-assets>
+
+        <!-- Entorn i il·luminació -->
+        <a-sky color="#F7F5ED"></a-sky>
+        <a-plane position="0 0 -7" rotation="-90 0 0" width="40" height="40" material="shader: flat; color: #C7DDBB"></a-plane>
+        <a-light type="ambient" color="#FFFFFF" intensity="0.50"></a-light>
+        <a-light type="directional" color="#FFFFFF" intensity="0.65" position="-3 6 2"></a-light>
+
+        <a-plane position="0 3.95 -6" width="6.8" height="0.65" material="shader: flat; src: #text-titol; transparent: true"></a-plane>
+
+        <!-- Zona esquerra: producte -->
+        <a-cylinder position="-2.65 0.025 -5.9" radius="1.05" height="0.02" color="#B4C6AD"></a-cylinder>
+        <a-cylinder position="-2.65 0.26 -5.9" radius="0.94" height="0.51" color="#A8C5A0"></a-cylinder>
+        <a-entity id="caixa-cereals" position="-2.65 1.65 -5.9" rotation="0 -15 0">
+            <a-plane position="0 0 0.28" width="1.5" height="2.25" material="shader: flat; src: #caixaFrontal"></a-plane>
+            <a-plane position="0 0 -0.28" rotation="0 180 0" width="1.5" height="2.25" material="shader: flat; src: #caixaPosterior"></a-plane>
+            <a-plane position="-0.75 0 0" rotation="0 -90 0" width="0.56" height="2.25" color="#315C45"></a-plane>
+            <a-plane position="0.75 0 0" rotation="0 90 0" width="0.56" height="2.25" color="#315C45"></a-plane>
+            <a-plane position="0 1.125 0" rotation="-90 0 0" width="1.5" height="0.56" color="#E9B86C"></a-plane>
+            <a-plane position="0 -1.125 0" rotation="90 0 0" width="1.5" height="0.56" color="#315C45"></a-plane>
+        </a-entity>
+        <a-plane id="boto-girar" class="interactiu" position="-2.65 3.22 -5.95" width="1.85" height="0.38" material="shader: flat; src: #text-girar"></a-plane>
+
+        <!-- Zona central: panell nutricional interactiu -->
+        <a-box position="-0.10 1.85 -6.10" width="2.5" height="3.10" depth="0.14" color="#A8C5A0"></a-box>
+        <a-cylinder position="-0.10 0.16 -6.10" radius="0.36" height="0.32" color="#668D63"></a-cylinder>
+        <a-plane position="-0.10 1.85 -6.02" width="2.46" height="3.06" material="shader: flat; color: #FFFFFF"></a-plane>
+        <a-plane position="-0.10 3.20 -5.97" width="2.28" height="0.27" material="shader: flat; src: #text-cap"></a-plane>
+        <a-plane id="boto-100" class="interactiu" position="-0.68 2.90 -5.97" width="1.10" height="0.30" material="shader: flat; src: #text-100"></a-plane>
+        <a-plane id="boto-30" class="interactiu" position="0.48 2.90 -5.97" width="1.10" height="0.30" material="shader: flat; src: #text-30"></a-plane>
+        <a-plane id="nutrient-0" class="interactiu" position="-0.10 2.56 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-0"></a-plane>
+        <a-plane id="nutrient-1" class="interactiu" position="-0.10 2.27 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-1"></a-plane>
+        <a-plane id="nutrient-2" class="interactiu" position="-0.10 1.98 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-2"></a-plane>
+        <a-plane id="nutrient-3" class="interactiu" position="-0.10 1.69 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-3"></a-plane>
+        <a-plane id="nutrient-4" class="interactiu" position="-0.10 1.40 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-4"></a-plane>
+        <a-plane id="nutrient-5" class="interactiu" position="-0.10 1.11 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-5"></a-plane>
+        <a-plane id="nutrient-6" class="interactiu" position="-0.10 0.82 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-6"></a-plane>
+        <a-plane id="nutrient-7" class="interactiu" position="-0.10 0.53 -5.97" width="2.28" height="0.25" material="shader: flat; src: #text-7"></a-plane>
+
+        <!-- Zona dreta: expositor obert, sense panell de fons -->
+        <a-cylinder position="2.42 0.025 -5.85" radius="1.12" height="0.02" color="#B4C6AD"></a-cylinder>
+        <a-cylinder position="2.42 0.26 -5.85" radius="1.04" height="0.51" color="#A8C5A0"></a-cylinder>
+        <a-cylinder position="2.42 0.51 -5.85" radius="1.04" height="0.04" color="#91AD88"></a-cylinder>
+        <a-plane position="2.42 3.05 -5.95" width="2.28" height="0.85" material="shader: flat; src: #text-detall; transparent: true"></a-plane>
+        <a-plane position="2.42 2.38 -5.95" width="2.45" height="0.64" material="shader: flat; src: #text-peu; transparent: true"></a-plane>
+
+        <!-- Aliments de referència. -->
+        <a-entity id="expositor" position="2.42 0.53 -5.85">
+            <a-entity id="grup-alvocat" visible="false">
+                <a-entity id="alvocat-0" obj-model="obj: #alvocat; mtl: #alvocat-mtl" position="-0.52 0 0" scale="5 5 5"></a-entity>
+
+                <a-entity id="alvocat-1" obj-model="obj: #alvocat; mtl: #alvocat-mtl" position="0.52 0 0" scale="5 5 5"></a-entity>
+
+                <a-entity id="alvocat-mig" obj-model="obj: #alvocat-half; mtl: #alvocat-half-mtl" position="0 0 0" rotation="0 -110 0" scale="5 5 5"></a-entity>
+            </a-entity>
+            <a-entity id="grup-pa" visible="false">
+                <a-entity id="pa-0" obj-model="obj: #pa; mtl: #pa-mtl"></a-entity>
+                <a-entity id="pa-1" obj-model="obj: #pa; mtl: #pa-mtl"></a-entity>
+                <a-entity id="pa-2" obj-model="obj: #pa; mtl: #pa-mtl"></a-entity>
+            </a-entity>
+            <a-entity id="grup-pera" visible="false">
+                <a-entity id="pera-0" scale="4.1 4.1 4.1" obj-model="obj: #pera; mtl: #pera-mtl"></a-entity>
+                <a-entity id="pera-1" scale="4.1 4.1 4.1" rotation="0 -110 0" obj-model="obj: #pera-half; mtl: #pera-half-mtl"></a-entity>
+            </a-entity>
+            <a-entity id="grup-formatge" visible="false">
+                <a-entity id="formatge-0" obj-model="obj: #formatge; mtl: #formatge-mtl"></a-entity>
+                <a-entity id="formatge-1" obj-model="obj: #formatge; mtl: #formatge-mtl"></a-entity>
+                <a-entity id="formatge-2" obj-model="obj: #formatge; mtl: #formatge-mtl"></a-entity>
+                <a-entity id="formatge-3" obj-model="obj: #formatge; mtl: #formatge-mtl"></a-entity>
+            </a-entity>
+            <a-entity id="grup-sucre" visible="false">
+                <a-box id="sucre-0" width="0.39" height="0.39" depth="0.39" rotation="0 10 0" material="color: #F7F5ED; roughness: 1; metalness: 0"></a-box>
+                <a-box id="sucre-1" width="0.39" height="0.39" depth="0.39" rotation="0 10 0" material="color: #F7F5ED; roughness: 1; metalness: 0"></a-box>
+                <a-box id="sucre-2" width="0.39" height="0.39" depth="0.39" rotation="0 10 0" material="color: #F7F5ED; roughness: 1; metalness: 0"></a-box>
+                <a-box id="sucre-3" width="0.39" height="0.39" depth="0.39" rotation="0 10 0" material="color: #F7F5ED; roughness: 1; metalness: 0"></a-box>
+            </a-entity>
+            <!-- Sal: la cullera i el saler es mantenen a escala fixa. -->
+            <a-entity id="grup-sal" visible="false">
+                <a-entity obj-model="obj: #shaker-salt; mtl: #shaker-salt-mtl" position="0.48 0 -0.42" scale="4 4 4"></a-entity>
+                <!-- Lleu inclinació per fer visible la cavitat de la cullera. -->
+                <a-entity position="0.10 0.06 0.18" rotation="18 15 0" scale="3 3 3">
+                    <a-entity obj-model="obj: #spoon; mtl: #spoon-mtl"></a-entity>
+                    <!-- La cavitat del model original es troba al costat X negatiu. -->
+                    <a-entity id="porcio-sal" position="-0.17 0.008 0">
+                        <a-sphere radius="1" position="0 0.025 0" scale="0.065 0.025 0.049" segments-width="10" segments-height="6" material="color: #FFFFFF; roughness: 1; metalness: 0; flatShading: true"></a-sphere>
+                    </a-entity>
+                </a-entity>
+            </a-entity>
+            <!-- Envasos sencers: només identifiquen l'aliment, el recipient en mesura la quantitat. -->
+            <a-entity id="grup-mesura" visible="false">
+                <a-entity id="referencia-oli" obj-model="obj: #oli; mtl: #oli-mtl" position="-0.58 0 0" scale="2.1 2.1 2.1" visible="false"></a-entity>
+                <a-entity id="referencia-llet" obj-model="obj: #llet; mtl: #llet-mtl" position="-0.58 0 0" scale="2.0 2.0 2.0" rotation="0 -15 0" visible="false"></a-entity>
+                <!-- Recipient de secció constant: altura proporcional a la massa de referència. -->
+                <a-entity position="0.42 0 0.12">
+                    <a-cylinder radius="0.32" height="0.06" position="0 0.03 0" color="#668D63"></a-cylinder>
+                    <a-cylinder id="contingut-mesura" radius="0.265" height="0.8" position="0 0.46 0" color="#E9B86C"></a-cylinder>
+                    <a-entity position="0 0.46 0" geometry="primitive: cylinder; radius: 0.30; height: 0.8; openEnded: true" material="color: #DCE8DF; transparent: true; opacity: 0.22; side: double; depthWrite: false"></a-entity>
+                    <a-torus position="0 0.86 0" rotation="90 0 0" radius="0.30" radius-tubular="0.013" material="shader: flat; color: #668D63"></a-torus>
+                    <!-- Escala comuna de 0 a 20 g: marques cada gram i principals cada 5 g. -->
+                    <a-box position="0.23 0.06 0.23" width="0.12" height="0.012" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.10 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.14 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.18 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.22 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.23 0.26 0.23" width="0.12" height="0.012" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.30 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.34 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.38 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.42 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.23 0.46 0.23" width="0.12" height="0.012" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.50 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.54 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.58 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.62 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.23 0.66 0.23" width="0.12" height="0.012" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.70 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.74 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.78 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.265 0.82 0.23" width="0.05" height="0.007" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <a-box position="0.23 0.86 0.23" width="0.12" height="0.012" depth="0.014" material="shader: flat; color: #315C45"></a-box>
+                    <!-- Graduacions numèriques. -->
+                    <a-plane position="0.49 0.46 0.24" width="0.36" height="1" material="shader: flat; src: #text-escala; transparent: true"></a-plane>
+                </a-entity>
+            </a-entity>
+        </a-entity>
+
+        <!-- Càmera -->
+        <a-entity id="camera" camera="fov: 48; userHeight: 0" position="0 2.12 0" look-controls wasd-controls="acceleration: 15">
+            <a-cursor id="cursor" position="0 0 -1" fuse="false"
+                raycaster="objects: .interactiu; interval: 20"
+                geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.019"
+                material="shader: flat; color: #315C45; opacity: 1">
+            </a-cursor>
+        </a-entity>
+    </a-scene>
+
+    <script src="js/dades.js"></script>
+    <script src="js/escena.js"></script>
+</body>
+</html>

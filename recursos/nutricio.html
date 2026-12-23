@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprèn | Etiqueta Clara</title>
+    <meta name="description" content="Aprèn a interpretar una etiqueta nutricional i les equivalències visuals del prototip Etiqueta Clara.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="salt-contingut" href="#contingut">Ves al contingut</a>
+    <header class="capcalera">
+        <div class="contenidor navegacio">
+            <a class="marca" href="../index.html">Etiqueta Clara<span>.</span></a>
+            <nav aria-label="Navegació principal">
+                <a href="../index.html">Inici</a>
+                <a href="nutricio.html" aria-current="page">Aprèn</a>
+                <a href="../index.html#experiencia">Explora</a>
+                <a href="fonts.html">Fonts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contingut" class="contenidor">
+        <section class="presentacio" aria-labelledby="titol">
+            <div>
+                <p class="sobre-titol">Aprèn · Informació nutricional</p>
+                <h1 id="titol">Què ens diu una etiqueta?</h1>
+                <p class="entradeta">Llegir una etiqueta no és només mirar les calories. També és comprendre quins nutrients aporta un aliment, en quina quantitat i a quina porció corresponen les xifres.</p>
+                <a class="boto" href="#nutrients">Descobreix els nutrients <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="producte producte-etiqueta">
+                <img src="assets/images/caixa-posterior.png" alt="Cara posterior de l’envàs fictici Granària amb la taula nutricional, transcrita més avall" width="512" height="768">
+                <figcaption>Etiqueta de la maqueta · Dades de Special K Classic</figcaption>
+            </figure>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-quantitats">
+            <p class="sobre-titol">01 · Les quantitats</p>
+            <h2 id="titol-quantitats">100 g no és el mateix que una ració</h2>
+            <p>La informació per 100 g permet comparar aliments amb una mateixa base. La ració indica la quantitat de referència que estableix el fabricant per a aquest producte. En el nostre exemple és de 30 g; no és una recomanació personal de consum.</p>
+            <div class="graella-targetes">
+                <article class="targeta quantitat-referencia">
+                    <p class="sobre-titol">Per comparar productes</p>
+                    <h3>100 g</h3>
+                    <div class="barra-quantitat" aria-hidden="true"><span class="barra-completa"></span></div>
+                    <p>Base comuna de la declaració nutricional.</p>
+                </article>
+                <article class="targeta quantitat-referencia">
+                    <p class="sobre-titol">Per interpretar una porció</p>
+                    <h3>30 g</h3>
+                    <div class="barra-quantitat" aria-hidden="true"><span class="barra-racio"></span></div>
+                    <p>Ració de referència dels cereals: el 30 % de 100 g.</p>
+                </article>
+            </div>
+            <p class="nota">Font: <a href="https://aesan.gob.es/seguridad-alimentaria/informacion-alimentaria/informacion-nutricional">AESAN, informació nutricional</a> i <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=es">Reglament (UE) 1169/2011, articles 30, 32 i 33</a>.</p>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-taula">
+            <p class="sobre-titol">02 · Un exemple real</p>
+            <h2 id="titol-taula">La informació dels nostres cereals</h2>
+            <p>Granària és un envàs fictici creat per al prototip. Les dades següents provenen de l’envàs comercial de Kellogg’s Special K Classic de 335 g, i mantenen els arrodoniments que hi consten.</p>
+            <div class="marc-taula" role="region" aria-label="Taula de valors nutricionals" tabindex="0">
+                <table class="taula-nutricional">
+                    <caption>Valors nutricionals dels cereals tal com es venen</caption>
+                    <thead><tr><th scope="col">Element</th><th scope="col">Per 100 g</th><th scope="col">Per ració de 30 g</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Energia</th><td>1660 kJ / 392 kcal</td><td>498 kJ / 118 kcal</td></tr>
+                        <tr><th scope="row">Greixos</th><td>1,3 g</td><td>0,4 g</td></tr>
+                        <tr class="subnutrient"><th scope="row">Dels quals saturats</th><td>0,3 g</td><td>0,1 g</td></tr>
+                        <tr><th scope="row">Hidrats de carboni</th><td>84 g</td><td>25 g</td></tr>
+                        <tr class="subnutrient"><th scope="row">Dels quals sucres</th><td>15 g</td><td>4,5 g</td></tr>
+                        <tr><th scope="row">Fibra alimentària</th><td>6 g</td><td>1,8 g</td></tr>
+                        <tr><th scope="row">Proteïnes</th><td>8 g</td><td>2,4 g</td></tr>
+                        <tr><th scope="row">Sal</th><td>0,84 g</td><td>0,25 g</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="nota">La maqueta se centra en els set elements de declaració obligatòria i en la fibra, que també apareix a l’envàs original. No representa les vitamines i els minerals declarats pel fabricant. <a href="assets/images/etiqueta-original.jpg">Consulta la fotografia de l’etiqueta original</a>.</p>
+        </section>
+
+        <section id="nutrients" class="seccio" aria-labelledby="titol-nutrients">
+            <p class="sobre-titol">03 · Més enllà de les xifres</p>
+            <h2 id="titol-nutrients">Què representa cada valor?</h2>
+            <p>A l’experiència virtual, cada aliment de referència ens ajuda a imaginar la quantitat d’un element nutricional concret.</p>
+            <div class="graella-targetes graella-nutrients">
+                <article class="targeta"><h3>Energia</h3><p>Indica l’energia que aporta l’aliment, expressada en quilojoules (kJ) i quilocalories (kcal).</p><p class="referencia-aliment"><strong>A l’escena:</strong> alvocats, amb aproximadament 200 kcal per unitat de referència de 200 g de pes total.</p></article>
+                <article class="targeta"><h3>Greixos</h3><p>Aporten energia i formen part de diversos processos de l’organisme. El valor de l’etiqueta correspon als greixos totals.</p><p class="referencia-aliment"><strong>A l’escena:</strong> oli d’oliva, amb aproximadament 1 g de greix per gram d’oli.</p></article>
+                <article class="targeta"><h3>Greixos saturats</h3><p>Són una part dels greixos totals. No s’han de sumar de nou al valor anterior.</p><p class="referencia-aliment"><strong>A l’escena:</strong> llet sencera, amb 1,95 g de saturats per 100 g.</p></article>
+                <article class="targeta"><h3>Hidrats de carboni</h3><p>Són una font d’energia i inclouen, entre d’altres, els sucres i el midó.</p><p class="referencia-aliment"><strong>A l’escena:</strong> panet rodó de 50 g, amb 27 g d’hidrats per unitat.</p></article>
+                <article class="targeta"><h3>Sucres</h3><p>El valor inclou els sucres presents de manera natural i els afegits. No permet saber per si sol la quantitat de sucres afegits.</p><p class="referencia-aliment"><strong>A l’escena:</strong> terrossos de sucre de 4 g com a unitat de referència.</p></article>
+                <article class="targeta"><h3>Fibra alimentària</h3><p>Inclou components dels aliments que no es digereixen a l’intestí prim. És present en aliments com la fruita i els cereals integrals.</p><p class="referencia-aliment"><strong>A l’escena:</strong> peres, amb 3,8 g de fibra per unitat de referència.</p></article>
+                <article class="targeta"><h3>Proteïnes</h3><p>Contribueixen a formar i mantenir els teixits. La quantitat en grams no informa per si sola de la qualitat proteica.</p><p class="referencia-aliment"><strong>A l’escena:</strong> porcions de formatge emmental de 8 g, amb aproximadament 2,30 g de proteïnes per porció.</p></article>
+                <article class="targeta"><h3>Sal</h3><p>En l’etiquetatge, el valor de sal equival al contingut total de sodi multiplicat per 2,5. No correspon necessàriament només a la sal afegida.</p><p class="referencia-aliment"><strong>A l’escena:</strong> una culleradeta de referència de 5 g.</p></article>
+            </div>
+            <p class="nota">Les definicions es basen en el <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=es">Reglament (UE) 1169/2011, annex I</a> i en la informació sobre <a href="https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet">alimentació saludable de l’OMS</a>. Les referències quantitatives es documenten a <a href="fonts.html">Fonts i recursos</a>.</p>
+        </section>
+
+        <section class="seccio" aria-labelledby="titol-equivalencies">
+            <p class="sobre-titol">04 · Del número a l’objecte</p>
+            <h2 id="titol-equivalencies">Com calculem les equivalències?</h2>
+            <p>Dividim el valor de l’etiqueta per la quantitat del mateix nutrient que aporta una unitat de referència. Per exemple, si un terròs representa 4 g de sucre:</p>
+            <div class="graella-targetes">
+                <article class="targeta exemple-calcul"><p class="sobre-titol">100 g de cereals</p><p class="resultat-calcul">3,75 terrossos</p><p>15 g ÷ 4 g per terròs</p></article>
+                <article class="targeta exemple-calcul"><p class="sobre-titol">Ració de 30 g</p><p class="resultat-calcul">1,125 terrossos</p><p>4,5 g ÷ 4 g per terròs</p></article>
+            </div>
+            <p class="nota">Els models són representacions didàctiques de volum, no mesures físiques exactes. Les equivalències no indiquen quins aliments contenen els cereals ni que els aliments comparats siguin nutricionalment intercanviables. No són recomanacions de consum.</p>
+            <a class="boto" href="../index.html#experiencia">Prova les equivalències en 3D <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <div class="contenidor peu-interior">
+            <p><strong>Etiqueta Clara</strong> · Projecte divulgatiu</p>
+            <p>Realitat Virtual · Grau de Multimèdia · UOC</p>
+        </div>
+    </footer>
+</body>
+</html>
